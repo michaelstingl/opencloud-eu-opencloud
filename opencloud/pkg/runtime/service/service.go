@@ -59,6 +59,7 @@ import (
 	web "github.com/opencloud-eu/opencloud/services/web/pkg/command"
 	webdav "github.com/opencloud-eu/opencloud/services/webdav/pkg/command"
 	webfinger "github.com/opencloud-eu/opencloud/services/webfinger/pkg/command"
+	webhooks "github.com/opencloud-eu/opencloud/services/webhooks/pkg/command"
 	"github.com/opencloud-eu/reva/v2/pkg/events/stream"
 	"github.com/opencloud-eu/reva/v2/pkg/logger"
 	"github.com/opencloud-eu/reva/v2/pkg/rgrpc/todo/pool"
@@ -321,6 +322,11 @@ func NewService(ctx context.Context, options ...Option) (*Service, error) {
 		cfg.Audit.Context = ctx
 		cfg.Audit.Commons = cfg.Commons
 		return audit.Execute(cfg.Audit)
+	})
+	areg(opts.Config.Webhooks.Service.Name, func(ctx context.Context, cfg *occfg.Config) error {
+		cfg.Webhooks.Context = ctx
+		cfg.Webhooks.Commons = cfg.Commons
+		return webhooks.Execute(cfg.Webhooks)
 	})
 	areg(opts.Config.Collaboration.Service.Name, func(ctx context.Context, cfg *occfg.Config) error {
 		cfg.Collaboration.Context = ctx
